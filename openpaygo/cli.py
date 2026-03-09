@@ -6,7 +6,7 @@ from openpaygo.token_encode import OpenPAYGOTokenEncoder
 from openpaygo.token_shared import TokenType
 
 
-def token_generate(args):
+def token_generate(args: argparse.Namespace) -> None:
     try:
         if args.type == "ADD_TIME":
             token_type = TokenType.ADD_TIME
@@ -37,7 +37,7 @@ def token_generate(args):
         sys.exit(1)
 
 
-def token_decode(args):
+def token_decode(args: argparse.Namespace) -> None:
     try:
         value, token_type, updated_count, updated_used_counts = (
             OpenPAYGOTokenDecoder.decode_token(
@@ -71,8 +71,10 @@ def token_decode(args):
         sys.exit(1)
 
 
-def main():
-    parser = argparse.ArgumentParser(description="OpenPAYGO Command Line Interface")
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="OpenPAYGO CLI: Generate and decode tokens for PAYG hardware."
+    )
     subparsers = parser.add_subparsers(
         dest="command", required=True, help="Available commands"
     )
