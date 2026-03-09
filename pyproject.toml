@@ -58,6 +58,9 @@ Issues = "https://github.com/EnAccess/OpenPAYGO-python/issues"
 Changelog = "https://github.com/EnAccess/OpenPAYGO-python/releases"
 Funding = "https://github.com/sponsors/EnAccess"
 
+[project.scripts]
+openpaygo = "openpaygo.cli:main"
+
 [tool.setuptools]
 include-package-data = true
 zip-safe = false
